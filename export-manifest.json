@@ -1,5 +1,5 @@
 {
-  "content_sha256": "45e1c5688c011685e3b963c117817bb93a716dabcf31c716de81317b3d3925f2",
+  "content_sha256": "8624180482dcd8ee9f3b49d7a171adcd842a8841d82533591ff98a325a5eaf5e",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -31,30 +31,30 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 784,
+      "bytes": 1710,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "17cd15d4597cc865d4955f24d4833d58577afb200fb3c7c733ff0f6743ac7d3e",
-      "source_blob": "3b7939661beccc01b33ed45999ce66a49483c1a0"
+      "sha256": "1333ef86d744ef92f83d31d77b0897359a85366d404198b290c904ec3f3251cf",
+      "source_blob": "c010e7081eea7ea05ce85b99579b23175693dc6d"
     },
     {
       "bytes": 509,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "b9cf63affdde21b82a7e5b5ffecc14ddac81f85ac1c7aad298c554797e197d8f",
+      "sha256": "ae01b58e567776d93bf600b7c37156f6b64b12f60376b12278e2a5c20e47b9bc",
       "source_blob": null
     },
     {
-      "bytes": 3293,
+      "bytes": 6787,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "436fd445a31a6a7f93fc9c040f869a9c774a099b9a1755a5298b96a8bb459c39",
-      "source_blob": "a24a2c2d76f21d9a1a28bd9ae9369055b1239a6a"
+      "sha256": "8108f60563c76ec6e3bcb69df9d66a8e6ef5b2fb5a6e8f41d701801c346a72e8",
+      "source_blob": "3ca9e854c50eea92f1b50c0642dbcb2fceee45dc"
     },
     {
       "bytes": 6766,
@@ -145,6 +145,78 @@
       "role": "manuscript-source",
       "sha256": "f6616c282687f48b64c4a7bf55d839cf8f299b55d2194a7b84ac434ff3701ed8",
       "source_blob": "396ec4053bbc2752c9ab8e98de3adb341f059a01"
+    },
+    {
+      "bytes": 694765,
+      "mode": "100644",
+      "path": "visual_proof/guide.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "5f5c03ea2f98f1a782252c5cf63374f7148a031e1662161579e9b62ab2e5ad80",
+      "source_blob": "e41d8d4f805d415d1ec1be54df9a5d063d22f574"
+    },
+    {
+      "bytes": 16146,
+      "mode": "100644",
+      "path": "visual_proof/guide.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "07f2197b71ee194bc25b2da5ee58a8c785bb116206d7826c09a6ac20ff2cf2ac",
+      "source_blob": "d435cf9f986ff8d433bebaafc14aba54a8db39f4"
+    },
+    {
+      "bytes": 121707,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-1.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "b05606f7ece9557da4d310572b0b9547dac983388fe0663cd74fb9dc96fb8cd0",
+      "source_blob": "d84e19de13eb5a26b7d1cf01a51feccd531710bd"
+    },
+    {
+      "bytes": 273378,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-2.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "fd8ce0f651c7da4681b88aaf139c10e98f0785b4d4d5e3c4d48dde16c24542b6",
+      "source_blob": "df4f39efa8ec044f03a758d4462caf470d192c2d"
+    },
+    {
+      "bytes": 290113,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-3.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "6e9ccc76d692ffb20106c4a93b7563acc9f23a16fe2208496c0289db3faaee9e",
+      "source_blob": "20a8b679fc33d40fc2fa184b2d4c4e1ea9b5113d"
+    },
+    {
+      "bytes": 286468,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-4.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "7679c941ab21b5bc9348b09a78ad03e3b6af75d4d6763e7ad298108b1c3c5604",
+      "source_blob": "b6cb95dc8584551575c7fc8eb9295abc4981f8ba"
+    },
+    {
+      "bytes": 297398,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-5.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "5cf1a22e1f83a15e4a0d0581e25a4cd67657460ea1e89828e89b40470a56d164",
+      "source_blob": "e09fd891fe05bb6eae8aba496c2e6e8dc4542f1f"
+    },
+    {
+      "bytes": 294589,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-6.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "bd84065f4ba37778492331f7a350133b9ec2bf4ce9e323a652036d5618ccf23c",
+      "source_blob": "8058519bb3c4857e57a0354d67d1c15f6b7ad067"
     }
   ],
   "github": "tavisrudd/local-circuit-traversal",
