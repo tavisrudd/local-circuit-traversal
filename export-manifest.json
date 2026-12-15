@@ -1,5 +1,5 @@
 {
-  "content_sha256": "da547eaa9eb7794e8d39aa7454bb8679faa883ce2aa80e414ab75357e0383d78",
+  "content_sha256": "45e1c5688c011685e3b963c117817bb93a716dabcf31c716de81317b3d3925f2",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -13,13 +13,13 @@
       "source_blob": null
     },
     {
-      "bytes": 1427,
+      "bytes": 1378,
       "mode": "100644",
       "path": ".zenodo.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "4b9e5567131aa2a870dfb93da2da64a5d25e8069aff0af88465f7ebe16143634",
-      "source_blob": "bfb0313c617bc681eb05c1b4f8ae11bf71d71931"
+      "sha256": "610425f58a4c6d90f10326eeb2ab9835a49f94a9dc65e4841d03d83b53adf391",
+      "source_blob": "0edcd01830fb617334c5b80cceee680739f3e1f1"
     },
     {
       "bytes": 470,
@@ -44,26 +44,44 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "563e4b1b213fdbaf503fbec1e1322e7122c933c4c3cbd03183742f225a80030a",
+      "sha256": "b9cf63affdde21b82a7e5b5ffecc14ddac81f85ac1c7aad298c554797e197d8f",
       "source_blob": null
     },
     {
-      "bytes": 2631,
+      "bytes": 3293,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "4bd3143dff5edfa0288df7cd8a6aadabd2d9450dc69d63c0f90fba70f5eea19b",
-      "source_blob": "cb41506490603facf338be0e248010936137cb4d"
+      "sha256": "436fd445a31a6a7f93fc9c040f869a9c774a099b9a1755a5298b96a8bb459c39",
+      "source_blob": "a24a2c2d76f21d9a1a28bd9ae9369055b1239a6a"
     },
     {
-      "bytes": 3812,
+      "bytes": 6766,
+      "mode": "100644",
+      "path": "circuits.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "10e49f9ed73512867f01307034ed8cb3bc1ca281a28401497b5d7b93c1e582ce",
+      "source_blob": "da0a712b6ea02bc5e13ed2495059bddbe1d44d16"
+    },
+    {
+      "bytes": 3825,
       "mode": "100644",
       "path": "commuting.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "f3487b3e2d2dea95bb92198af019768d0ce5dae46f31aae474ea39e280d02c6e",
-      "source_blob": "14fcce7b704e86ca2e185c15527d6c50faba7193"
+      "sha256": "a1eafd05f28b4e6392c76389bc09ef4b831ac85ef0e680acc07e9b330220581d",
+      "source_blob": "4007fab84574642e328cc9f52bbac1d058367abc"
+    },
+    {
+      "bytes": 3986,
+      "mode": "100644",
+      "path": "defects.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "c3bd9efc4eae4069c9ddb7a6d6fac770b1bc8099b9aae668c5985f497c1bb57f",
+      "source_blob": "b649504707cdecc25f7eb2bdd6bcd646ec4ba129"
     },
     {
       "bytes": 470,
@@ -93,22 +111,22 @@
       "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
     },
     {
-      "bytes": 263948,
+      "bytes": 337533,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "db401900f8fa083dfdc909110bec31417d0bc1b81c97a9e95d6b3cfa75e9cd36",
-      "source_blob": "cbd7c757d7ffb49e632a7b0ed6d507aaf633db45"
+      "sha256": "2d79ec963fd57647df3eb8e10b5428b7231d88664583f4a83a2ded35efe2619a",
+      "source_blob": "1d571882d29883586d9e435523e95fa1c71d5c6f"
     },
     {
-      "bytes": 9560,
+      "bytes": 7758,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "e15f508acae57ae07e746a5ce332cf281f304052c47418c424bc70aea1b671b3",
-      "source_blob": "fdc2102df78a19594da5b3f1320f5939c5a4e606"
+      "sha256": "abafe0aec7b69d91b5d3c5144475510c3bf2863cb017016e181fbb008be54fbb",
+      "source_blob": "73d0bec73e6ed4ebcfee27465ae5defe8bd965a6"
     },
     {
       "bytes": 759,
@@ -118,6 +136,15 @@
       "role": "manuscript-source",
       "sha256": "5446b66802a850eba58ee41486a606d0add5b48125ec5b45b1b251906f0b382b",
       "source_blob": "8a5a18851a8114b313d1a6891217b411f8964db6"
+    },
+    {
+      "bytes": 13002,
+      "mode": "100644",
+      "path": "transition.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "f6616c282687f48b64c4a7bf55d839cf8f299b55d2194a7b84ac434ff3701ed8",
+      "source_blob": "396ec4053bbc2752c9ab8e98de3adb341f059a01"
     }
   ],
   "github": "tavisrudd/local-circuit-traversal",
