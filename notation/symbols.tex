@@ -1,0 +1,702 @@
+% Scoped notation definitions for the online Reader.
+
+% ---- paper-start (title and abstract) ----
+\ReaderSymbol{paper-start}{m}
+  {Circuit length}{Positive integer}
+  {The number of local gates in the circuit, with $m\ge 2$.}
+  {}
+  {thm:traversal}
+
+% ---- sec:intro (Section 1: Probability transferred by a gate) ----
+\ReaderUse{sec:intro}{paper-start}{m}
+\ReaderSymbol{sec:intro}{S}
+  {Source subspace}{Hilbert subspace}
+  {The initial subspace containing the unit input state $\psi_0$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{T}
+  {Target subspace}{Hilbert subspace}
+  {The final subspace, orthogonal to $S$, whose probability $t_m$ is being transferred.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{P_S}
+  {Source projection}{Orthogonal projection}
+  {The orthogonal projection onto the source subspace $S$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{P_T}
+  {Target projection}{Orthogonal projection}
+  {The orthogonal projection onto the target subspace $T$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{R}
+  {Outside projection}{Orthogonal projection}
+  {The projection $I-P_S-P_T$ onto the orthogonal complement of $S\oplus T$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{I}
+  {Identity operator}{Linear operator}
+  {The identity operator on the Hilbert space.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{U_i}
+  {Circuit gate}{Unitary operator}
+  {The $i$th unitary gate of the circuit, satisfying $P_T U_i P_S=0$.}
+  {}
+  {thm:traversal}
+\ReaderAlias{sec:intro}{U_i}{U_1,U_m,U_i^*,U}
+\ReaderSymbol{sec:intro}{\psi_i}
+  {Circuit state}{Unit vector}
+  {The unmeasured state after $i$ gates, defined recursively by $\psi_i=U_i\psi_{i-1}$ from $\psi_0\in S$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\psi_i}{\psi_0,\psi_{i-1}}
+\ReaderSymbol{sec:intro}{t_i}
+  {Target probability}{Real number in $[0,1]$}
+  {The probability $\norm{P_T\psi_i}^2$ of the target subspace after $i$ gates.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{t_i}{t_{i-1},t_0}
+\ReaderSymbol{sec:intro}{t_m}
+  {Final target probability}{Real number in $[0,1]$}
+  {The target probability $\norm{P_T\psi_m}^2$ at the output of the $m$-gate circuit.}
+  {}
+  {thm:traversal}
+\ReaderSymbol{sec:intro}{r_i}
+  {Outside probability}{Real number in $[0,1]$}
+  {The probability $\norm{R\psi_i}^2$ outside $S\oplus T$ after $i$ gates.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{r_i}{r_{i-1},r_0}
+\ReaderSymbol{sec:intro}{i}
+  {Gate index}{Integer}
+  {Indexes the gates $U_1,\ldots,U_m$ and the intermediate states $\psi_i$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{k}
+  {Gate locality}{Positive integer}
+  {The maximum number of sites acted on by each local gate.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\epsilon}
+  {Endpoint error}{Real number}
+  {The vector-norm tolerance $\epsilon<1/2$ from a unit target vector in the traversal lemma.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{F_j}
+  {Reachable subspace}{Hilbert subspace}
+  {The span of all images of $S$ under products of at most $j$ allowed gates, with $F_0=S$.}
+  {}
+  {cor:distance}
+\ReaderAlias{sec:intro}{F_j}{F_0,F_{D-1},F_{j-1}}
+\ReaderSymbol{sec:intro}{P_j}
+  {Reachable projection}{Orthogonal projection}
+  {The orthogonal projection onto the reachable subspace $F_j$.}
+  {}
+  {cor:distance}
+\ReaderAlias{sec:intro}{P_j}{P_0,P_{D-1},P_{j-1}}
+\ReaderSymbol{sec:intro}{j}
+  {Layer index}{Integer}
+  {Counts the number of allowed gates applied to $S$ in the filtration $F_0\subseteq F_1\subseteq\cdots$.}
+  {}
+  {cor:distance}
+\ReaderSymbol{sec:intro}{D}
+  {Layer distance}{Integer}
+  {An integer $D\ge 2$ such that $T$ is orthogonal to $F_{D-1}$.}
+  {}
+  {cor:distance}
+\ReaderSymbol{sec:intro}{d}
+  {Code distance}{Positive integer}
+  {A number $d$ such that the code detects every operator on fewer than $d$ sites.}
+  {}
+  {cor:distance}
+
+% ---- sec:attain (Section 2: Matching local circuits) ----
+\ReaderUse{sec:attain}{paper-start}{m}
+\ReaderUse{sec:attain}{sec:intro}{i}
+\ReaderUse{sec:attain}{sec:intro}{r_i}
+\ReaderUse{sec:attain}{sec:intro}{\psi_i}
+\ReaderAlias{sec:attain}{\psi_i}{\psi_1}
+\ReaderSymbol{sec:attain}{s}
+  {Source basis state}{Unit vector}
+  {The initial computational basis state $\ket{000}$ on three qubits.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{t}
+  {Target basis state}{Unit vector}
+  {The final computational basis state $\ket{111}$ on three qubits.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{\tau}
+  {Target probability}{Real number in $(0,1]$}
+  {The prescribed probability on $\ket{111}$ at the output of the circuit.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{p}
+  {Uniform outside probability}{Real number}
+  {The step probability $\tau/(m-1)$ in Proposition~\ref{prop:three}, or $\tau/(m-1-\tau)$ in the upper bound of Proposition~\ref{prop:gap}.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{\Delta}
+  {Peak tolerance}{Real number in $(0,1)$}
+  {An upper bound on the maximum intermediate outside probability for exact transfer.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{b_i}
+  {Untouched qubit}{Bit index}
+  {The qubit left untouched by gate $i$. In the constructive circuit it alternates between bits one and two; in the converse of Proposition~\ref{prop:three} and in Proposition~\ref{prop:gap} it is any untouched bit of gate $i$.}
+  {}
+  {prop:three}
+\ReaderAlias{sec:attain}{b_i}{b_1,b_{i+1},b_m,b_{m-1}}
+\ReaderSymbol{sec:attain}{z_i}
+  {Outside direction}{Unit vector}
+  {The intermediate outside state after gate $i$, with bit $b_i$ zero, bit $b_{i+1}$ one, and third bit $e_i$.}
+  {}
+  {eq:three-states}
+\ReaderAlias{sec:attain}{z_i}{z_{m-1}}
+\ReaderSymbol{sec:attain}{e_i}
+  {Third-qubit state}{Unit vector}
+  {The state $\sqrt{\ell_i}\ket0+\sqrt{1-\ell_i}\ket1$ on the third qubit in $z_i$.}
+  {}
+  {prop:three}
+\ReaderAlias{sec:attain}{e_i}{e_{i-1}}
+\ReaderSymbol{sec:attain}{\ell_i}
+  {Weight-one fraction}{Real number in $[0,1]$}
+  {The fraction of the outside probability after gate $i$ supported on Hamming weight-one strings.}
+  {}
+  {eq:gram}
+\ReaderAlias{sec:attain}{\ell_i}{\ell_{i-1},\ell_{m-1},\ell_{m-2}}
+\ReaderSymbol{sec:attain}{a}
+  {Branch probability or amplitude}{Scalar}
+  {In Proposition~\ref{prop:three}, the branch probability $(i-1)p$; in Proposition~\ref{prop:gap}, the second component of $v_{00}=(A,a)$.}
+  {}
+  {prop:three}
+\ReaderSymbol{sec:attain}{\rho}
+  {Minimum peak}{Real number}
+  {The smallest attainable peak outside probability over two-qubit circuits for the prescribed superposition.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{\epsilon}
+  {Source probability}{Real number}
+  {The complementary probability $1-\tau$ on $\ket{000}$ in the prescribed superposition.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{u}
+  {Positive-part argument}{Real number}
+  {Argument of $u_+=\max(u,0)$ in the lower bound of Proposition~\ref{prop:gap}.}
+  {}
+  {prop:gap}
+\ReaderAlias{sec:attain}{u}{u_+}
+\ReaderSymbol{sec:attain}{q}
+  {Penultimate outside probability}{Real number}
+  {The reduced outside probability $p(1-(m-2)p)/(1+p)$ split into $z_{m-1}$ at step $m-1$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{x_i}
+  {Untouched-bit probability}{Real number in $[0,1]$}
+  {The probability that the bit untouched by gate $i$ is one, invariant across gate $i$.}
+  {}
+  {prop:gap}
+\ReaderAlias{sec:attain}{x_i}{x_1,x_m,x_{i+1},x_{m-1}}
+\ReaderSymbol{sec:attain}{D}
+  {Total deficit}{Nonnegative real}
+  {The sum $(m-1)\rho-\tau$ of per-step deficits between $\rho$ and the increments $x_{i+1}-x_i$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{v_{00}}
+  {Grouped branch vector}{Two-component vector}
+  {Amplitudes on the third qubit grouped by the pair of untouched bits $(b_i,b_{i+1})$.}
+  {}
+  {prop:gap}
+\ReaderAlias{sec:attain}{v_{00}}{v_{01},v_{10},v_{11}}
+\ReaderSymbol{sec:attain}{A}
+  {Source-branch amplitude}{Complex scalar}
+  {The first component of $v_{00}=(A,a)$, corresponding to $\ket{000}$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{B}
+  {Target-branch amplitude}{Complex scalar}
+  {The second component of $v_{11}=(b,B)$, corresponding to $\ket{111}$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{b}
+  {Outside-branch amplitude}{Complex scalar}
+  {The first component of $v_{11}=(b,B)$ at cut $i$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{f}
+  {Forward outside vector}{Two-component vector}
+  {The branch vector $v_{01}=(f_0,f_1)$ with $b_i=0$ and $b_{i+1}=1$.}
+  {}
+  {prop:gap}
+\ReaderAlias{sec:attain}{f}{f_0,f_1}
+\ReaderSymbol{sec:attain}{g}
+  {Backward outside vector}{Two-component vector}
+  {The branch vector $v_{10}$ with $b_i=1$ and $b_{i+1}=0$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{sec:attain}{H}
+  {Coherence modulus}{Nonnegative real}
+  {The modulus of the off-diagonal entry of the reduced state of qubit $b_{m-1}$.}
+  {}
+  {prop:gap}
+\ReaderSymbol{scope:sharp}{z_i}
+  {Outside basis string}{Four-qubit basis state}
+  {Single four-qubit basis string alternating between $\ket{1100}$ and $\ket{0011}$ in the three-qubit-gate construction.}
+  {}
+  {prop:sharp}
+
+% ---- sec:defects (Section 3: Imperfect separation) ----
+\ReaderSymbol{sec:defects}{m}
+  {Gate count}{Positive integer}
+  {The number of arbitrary unitary gates in the circuit, with no locality or tensor structure ($m\ge 1$ in the peak recursion, $m\ge 2$ for cumulative cost).}
+  {}
+  {thm:defects}
+\ReaderUse{sec:defects}{sec:intro}{S}
+\ReaderUse{sec:defects}{sec:intro}{T}
+\ReaderUse{sec:defects}{sec:intro}{P_S}
+\ReaderUse{sec:defects}{sec:intro}{P_T}
+\ReaderSymbol{sec:defects}{U_i}
+  {Circuit gate}{Unitary operator}
+  {The $i$th unitary gate, allowed a direct transition bound $\norm{P_T U_i P_S}\le\sin\delta_i$.}
+  {}
+  {sec:defects}
+\ReaderUse{sec:defects}{sec:intro}{i}
+\ReaderUse{sec:defects}{sec:intro}{r_i}
+\ReaderUse{sec:defects}{sec:intro}{t_m}
+\ReaderSymbol{sec:defects}{\tau}
+  {Target threshold}{Real number in $[0,1]$}
+  {Prescribed lower bound $t_m\ge\tau$ on the final target probability in the abstract target subspace $T$.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{\delta_i}
+  {Defect angle}{Angle in $[0,\pi/2]$}
+  {Controls the allowed direct transition norm $\norm{P_T U_i P_S}\le \sin\delta_i$ of gate $i$.}
+  {}
+  {sec:defects}
+\ReaderAlias{sec:defects}{\delta_i}{\delta_1,\delta_m}
+\ReaderSymbol{sec:defects}{f_d}
+  {Step advancement map}{Function on $[0,1]$}
+  {Defined by $f_d(x)=\sin^2(\min\{\pi/2,\arcsin\sqrt x+d\})$, giving the maximum target probability after a gate of defect angle $d$.}
+  {}
+  {thm:defects}
+\ReaderAlias{sec:defects}{f_d}{f_{\delta_i},f_{\delta_1}}
+\ReaderSymbol{sec:defects}{d}
+  {Defect angle sum}{Angle}
+  {The angle argument in $f_d$, and the sum $\sum_{i=2}^{m-1}\delta_i$ of interior defect angles.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{x}
+  {Nonsource probability}{Real number in $[0,1]$}
+  {Input probability outside $S$ fed into the advancement map $f_d$.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{\rho_i}
+  {Outside cap}{Real number in $[0,1]$}
+  {The prescribed upper bound $r_i\le\rho_i$ on the outside probability after gate $i$.}
+  {}
+  {thm:defects}
+\ReaderAlias{sec:defects}{\rho_i}{\rho_{i-1}}
+\ReaderSymbol{sec:defects}{y_i}
+  {Optimal target probability}{Real number in $[0,1]$}
+  {The largest attainable target probability after $i$ gates under the caps $\rho_j$.}
+  {}
+  {thm:defects}
+\ReaderAlias{sec:defects}{y_i}{y_1,y_{i-1},y_m}
+\ReaderSymbol{sec:defects}{\alpha}
+  {Target angle}{Angle in $[0,\pi/2]$}
+  {The angle $\arcsin\sqrt\tau$ corresponding to the target probability $\tau$.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{a}
+  {Initial defect angle}{Angle}
+  {Shorthand for $\delta_1$, the starting angle after the first gate.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{b}
+  {Penultimate angle}{Angle}
+  {Shorthand for $\alpha-\delta_m$, the angle needed before the final gate.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{u}
+  {Interior start angle}{Angle in $[a,b-d]$}
+  {Starting angle of the interval of length $d$ maximizing $\sin^2(u+d)-\sin^2 u$.}
+  {}
+  {eq:cumulative}
+\ReaderSymbol{sec:defects}{d'}
+  {Realized defect angle}{Angle in $[0,\delta_i]$}
+  {The angle whose sine is the norm of the source component of a unit target vector pulled back through gate $i$, or the direct rotation angle in the construction. It is at most $\delta_i$.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{a'}
+  {Incoming rotation angle}{Angle}
+  {Rotation angle merging the incoming outside line into the target line.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{b'}
+  {Outgoing split angle}{Angle}
+  {Rotation angle splitting residual source amplitude into the outgoing outside line.}
+  {}
+  {thm:defects}
+\ReaderSymbol{sec:defects}{\theta}
+  {Integration angle}{Angle}
+  {Angle variable in $\int \sin(2\theta)\,d\theta$ measuring probability gain.}
+  {}
+  {thm:defects}
+
+% ---- sec:commuting (Section 4: A commuting Hamiltonian) ----
+\ReaderUse{sec:commuting}{paper-start}{m}
+\ReaderUse{sec:commuting}{sec:intro}{S}
+\ReaderUse{sec:commuting}{sec:intro}{T}
+\ReaderUse{sec:commuting}{sec:intro}{P_S}
+\ReaderUse{sec:commuting}{sec:intro}{P_T}
+\ReaderUse{sec:commuting}{sec:intro}{I}
+\ReaderUse{sec:commuting}{sec:intro}{k}
+\ReaderUse{sec:commuting}{sec:intro}{i}
+\ReaderSymbol{sec:commuting}{j}
+  {Prefix step index}{Integer}
+  {Summation index $1\le j<i$ over preceding circuit steps in the prefix bound $q_i\le\sum_{j=1}^{i-1}g_j$.}
+  {}
+  {thm:soundness}
+\ReaderUse{sec:commuting}{sec:intro}{t_m}
+\ReaderUse{sec:commuting}{sec:intro}{\psi_i}
+\ReaderAlias{sec:commuting}{\psi_i}{\psi_m}
+\ReaderSymbol{sec:commuting}{U}
+  {Primary register subspace}{Hilbert subspace}
+  {Subspace containing $S$ and $T$; in Theorem~\ref{thm:soundness}, the subspace with last register $\ket{000}$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{V}
+  {Auxiliary register subspace}{Hilbert subspace}
+  {Subspace $k$-orthogonal to $U$; in Theorem~\ref{thm:soundness}, the subspace with last register $\ket{111}$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P_U}
+  {Primary projection}{Orthogonal projection}
+  {The orthogonal projection onto $U$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P_V}
+  {Auxiliary projection}{Orthogonal projection}
+  {The orthogonal projection onto $V$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P}
+  {Inner outside projection}{Orthogonal projection}
+  {The projection $P_U-P_S-P_T$ onto the outside of $S\oplus T$ inside $U$.}
+  {}
+  {eq:extra}
+\ReaderSymbol{sec:commuting}{G}
+  {Outer penalty projection}{Orthogonal projection}
+  {The projection $I-P_U-P_V$, equal to $I\otimes I\otimes\Pi$ in the two-layer Hamiltonian.}
+  {}
+  {eq:extra}
+\ReaderSymbol{sec:commuting}{\delta}
+  {Outer amplitude bound}{Nonnegative real}
+  {Uniform upper bound on $\norm{G\psi_i}$ across the circuit.}
+  {}
+  {eq:extra}
+\ReaderSymbol{sec:commuting}{A}
+  {First input layer}{Positive contraction}
+  {Positive contraction on the data register in the two-layer commuting Hamiltonian.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{B}
+  {Second input layer}{Positive contraction}
+  {Positive contraction on the data register satisfying $A+B\ge\beta I$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{\beta}
+  {Input energy bound}{Real number in $(0,2]$}
+  {Lower bound on the sum of the two data layers, $A+B\ge\beta I$.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P_0}
+  {Zero-string projection}{Orthogonal projection}
+  {Rank-one projection onto $\ket{000}$ on a three-qubit register.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P_1}
+  {One-string projection}{Orthogonal projection}
+  {Rank-one projection onto $\ket{111}$ on a three-qubit register.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{P_\pm}
+  {Flag projections}{Orthogonal projections}
+  {Projections onto $(\ket{000}\pm\ket{111})/\sqrt2$ making the extended layers commute.}
+  {}
+  {sec:commuting}
+\ReaderAlias{sec:commuting}{P_\pm}{P_+,P_-}
+\ReaderSymbol{sec:commuting}{\Pi}
+  {Three-qubit outside projection}{Orthogonal projection}
+  {The projection $I-P_0-P_1$ onto the six intermediate strings of a three-qubit register.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{H}
+  {Commuting Hamiltonian}{Hermitian operator}
+  {The Hamiltonian $H=K+G$ of the Gosset--Mehta--Vidick construction.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{K}
+  {Flagged layer term}{Positive operator}
+  {The term $A\otimes\Pi\otimes P_+ + B\otimes\Pi\otimes P_-$ penalizing intermediate states in the penultimate register.}
+  {}
+  {sec:commuting}
+\ReaderSymbol{sec:commuting}{E}
+  {Peak energy}{Nonnegative real}
+  {The maximum energy $\max_{1\le i\le m}\langle\psi_i,H\psi_i\rangle$ along the circuit.}
+  {}
+  {thm:soundness}
+\ReaderSymbol{sec:commuting}{p_i}
+  {Primary outside probability}{Real number}
+  {The probability $\norm{(I\otimes\Pi\otimes P_0)\psi_i}^2$ at step $i$.}
+  {}
+  {thm:soundness}
+\ReaderSymbol{sec:commuting}{q_i}
+  {Auxiliary probability}{Real number}
+  {The probability $\norm{(I\otimes I\otimes P_1)\psi_i}^2$ in $V$ at step $i$.}
+  {}
+  {thm:soundness}
+\ReaderSymbol{sec:commuting}{g_i}
+  {Outer penalty probability}{Real number}
+  {The probability $\norm{G\psi_i}^2$ of intermediate strings in the last register at step $i$.}
+  {}
+  {thm:soundness}
+\ReaderAlias{sec:commuting}{g_i}{g_j}
+\ReaderSymbol{sec:commuting}{u_i}
+  {Primary component}{Vector}
+  {The projection of $\psi_i$ onto $U$ in the decomposition $\psi_i=u_i+v_i+G\psi_i$.}
+  {}
+  {thm:soundness}
+\ReaderSymbol{sec:commuting}{v_i}
+  {Auxiliary component}{Vector}
+  {The projection of $\psi_i$ onto $V$ in the decomposition $\psi_i=u_i+v_i+G\psi_i$.}
+  {}
+  {thm:soundness}
+
+% ---- sec:transition (Section 5: Sharp energy scales) ----
+\ReaderUse{sec:transition}{paper-start}{m}
+\ReaderSymbol{sec:transition}{I}
+  {Identity}{Operator}
+  {The identity operator on the data register, or on qubit $d$ in the layer choices.}
+  {}
+  {eq:interference}
+\ReaderUse{sec:transition}{sec:intro}{i}
+\ReaderSymbol{sec:transition}{j}
+  {Step index}{Integer}
+  {Indexes all circuit steps in the uniform bound $|D_j(W)|\le M$.}
+  {}
+  {eq:signed}
+\ReaderUse{sec:transition}{sec:intro}{t_m}
+\ReaderUse{sec:transition}{sec:commuting}{U}
+\ReaderUse{sec:transition}{sec:commuting}{V}
+\ReaderUse{sec:transition}{sec:commuting}{G}
+\ReaderUse{sec:transition}{sec:commuting}{A}
+\ReaderUse{sec:transition}{sec:commuting}{B}
+\ReaderUse{sec:transition}{sec:commuting}{\beta}
+\ReaderUse{sec:transition}{sec:commuting}{H}
+\ReaderUse{sec:transition}{sec:commuting}{K}
+\ReaderUse{sec:transition}{sec:commuting}{E}
+\ReaderUse{sec:transition}{sec:commuting}{\Pi}
+\ReaderUse{sec:transition}{sec:commuting}{p_i}
+\ReaderUse{sec:transition}{sec:commuting}{q_i}
+\ReaderAlias{sec:transition}{q_i}{q_m}
+\ReaderUse{sec:transition}{sec:commuting}{g_i}
+\ReaderAlias{sec:transition}{g_i}{g_{i-1}}
+\ReaderSymbol{sec:transition}{X}
+  {Penultimate register}{Three-qubit register}
+  {The register transferred from $\ket{000}$ to $\ket{111}$ in the commuting construction.}
+  {}
+  {sec:transition}
+\ReaderSymbol{sec:transition}{Y}
+  {Last register}{Three-qubit register}
+  {The flag register starting and ending in $\ket{000}$ whose $\ket{111}$ branch can interfere.}
+  {}
+  {sec:transition}
+\ReaderSymbol{sec:transition}{F}
+  {Optimal peak energy}{Function of $(m,\beta)$}
+  {Infimum of the peak energy $E$ over allowed data contractions and $m$-gate exact-transfer circuits.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{F_{\rm c}}
+  {Commuting-data optimum}{Function of $(m,\beta)$}
+  {Same infimum as $F(m,\beta)$ restricted to commuting data layers $AB=BA$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{Z}
+  {String subset}{Set of $X$-strings}
+  {A subset of computational basis strings of register $X$ on which $D_i(Z)$ is evaluated.}
+  {}
+  {eq:signed}
+\ReaderSymbol{sec:transition}{D_i}
+  {Signed probability}{Real functional}
+  {Probability of a set of $X$-strings jointly with $U$ minus that jointly with $V$ at step $i$.}
+  {}
+  {eq:signed}
+\ReaderAlias{sec:transition}{D_i}{D_{i-1},D_j}
+\ReaderSymbol{sec:transition}{L}
+  {Invariant slice}{Four-string subset}
+  {The four $X$-strings with the untouched bit equal to one at gate $i$.}
+  {}
+  {eq:signed}
+\ReaderSymbol{sec:transition}{W}
+  {Reduced slice}{Three-string subset}
+  {The intermediate strings $L\setminus\{111\}$ removed from the invariant slice before telescoping.}
+  {}
+  {eq:signed}
+\ReaderSymbol{sec:transition}{M}
+  {Signed-probability bound}{Nonnegative real}
+  {Uniform upper bound on $|D_j(W)|$ over all steps $j$ and reduced slices $W$.}
+  {}
+  {eq:signed}
+\ReaderSymbol{sec:transition}{u}
+  {Primary slice vector}{Vector}
+  {Amplitude vector on data and $X$ with $Y=000$ inside slice $W$ or during a trip.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{v}
+  {Auxiliary slice vector}{Vector}
+  {Amplitude vector on data and $X$ with $Y=111$ inside slice $W$ or during a trip.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{p}
+  {Primary slice mass}{Nonnegative real}
+  {Squared norm $\norm{u}^2$ in $U$ inside slice $W$, or unnormalized $U$-mass in Proposition~\ref{prop:short}.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{q}
+  {Auxiliary slice mass}{Nonnegative real}
+  {Squared norm $\norm{v}^2$ in $V$ inside slice $W$, or $V$-mass in Proposition~\ref{prop:short}.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{w}
+  {Combined slice mass}{Nonnegative real}
+  {Sum $p+q$ of the primary and auxiliary probabilities in slice $W$ or during a trip.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{x}
+  {Plus-flag amplitude}{Vector}
+  {The sum vector $u+v$ paired with layer $A$.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{y}
+  {Minus-flag amplitude}{Vector}
+  {The difference vector $u-v$ paired with layer $B$.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{a}
+  {First-layer slice energy}{Nonnegative real}
+  {Quadratic form $\langle x,Ax\rangle$ in slice $W$.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{b}
+  {Second-layer slice energy}{Nonnegative real}
+  {Quadratic form $\langle y,By\rangle$ in slice $W$.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{D}
+  {Slice signed probability}{Real number}
+  {The difference $p-q=\Re\langle x,y\rangle$ in slice $W$.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{\beta_0}
+  {Clipped energy bound}{Real number in $(0,1]$}
+  {Shorthand for $\min(\beta,1)$ in the interference bound.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{\delta}
+  {Distance below one}{Real number in $[0,1)$}
+  {Shorthand for $1-\beta_0$, which enters the bound on the $C$ cross term.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{C}
+  {Excess operator}{Positive operator}
+  {The positive operator $A+B-\beta_0 I$ on the data register.}
+  {}
+  {eq:interference}
+\ReaderSymbol{sec:transition}{A'}
+  {Normalized first layer}{Positive contraction}
+  {The operator $A(A+B)^{-1}$ used when $AB=BA$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{B'}
+  {Normalized second layer}{Positive contraction}
+  {The operator $B(A+B)^{-1}$ satisfying $A'+B'=I$ when $AB=BA$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{n}
+  {Trip count}{Positive integer}
+  {Number of forward trips $\lfloor m/64\rfloor$ in the eight-qubit circuit.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{z}
+  {Asymmetry parameter}{Real number in $[1/\sqrt n,1)$}
+  {Sets $r=(1-z)/(1+z)$, and with it the probabilities $Q/r$ and $rQ$ moved on the forward and return trips.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{Q}
+  {Small-branch probability}{Real number in $(0,1/2]$}
+  {Probability placed on $Y=\ket{111}$ that makes $n$ forward trips and $n-1$ returns.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{r}
+  {Trip ratio}{Real number in $(0,1)$}
+  {Ratio $(1-z)/(1+z)$ relating the forward transfer $Q/r$ and return transfer $rQ$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{\phi}
+  {Trip amplitude angle}{Angle}
+  {The angle $\tfrac12\arccos z$ satisfying $\tan\phi=\sqrt r$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{d}
+  {Active data qubit}{Qubit label}
+  {The single data qubit acted on by the layers $A$ and $B$ in the eight-qubit construction.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{h}
+  {Control qubit}{Qubit label}
+  {The data qubit on which the Hamiltonian does not act, controlling the bit flips of $X$ during each trip.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{P_\theta^\pm}
+  {Layer projectors}{Rank-one projections}
+  {Projections on qubit $d$ orthogonal to $\cos\theta\ket0\pm\sin\theta\ket1$.}
+  {}
+  {thm:transition}
+\ReaderAlias{sec:transition}{P_\theta^\pm}{P_\theta^+,P_\theta^-,P_{\pi/4}^\pm}
+\ReaderSymbol{sec:transition}{\theta}
+  {Projector angle}{Angle}
+  {Angle determining the rank-one layer projectors $P_\theta^\pm$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{P}
+  {Representative projector}{Orthogonal projection}
+  {Stands for each of $P_{\pi/4}^\pm$ when shifting by $(\beta-1)(I-P)$ for $\beta\ge 1$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{sec:transition}{K'}
+  {Normalized flagged term}{Positive operator}
+  {Flagged Hamiltonian formed from the normalized commuting layers $A',B'$.}
+  {}
+  {prop:short}
+\ReaderSymbol{sec:transition}{\Pi_X}
+  {Intermediate register projection}{Orthogonal projection}
+  {Projects onto the six intermediate strings of register $X$.}
+  {}
+  {prop:short}
+\ReaderSymbol{sec:transition}{g}
+  {Intermediate flag mass}{Nonnegative real}
+  {Probability on intermediate strings of register $Y$ in the short-circuit argument.}
+  {}
+  {prop:short}
+\ReaderSymbol{scope:controls}{i}
+  {First control bit}{Bit in $\{0,1\}$}
+  {Control bit of register $X$ or $Y$ in the parity expansion of the angle table on ancilla $h$.}
+  {}
+  {thm:transition}
+\ReaderSymbol{scope:controls}{j}
+  {Second control bit}{Bit in $\{0,1\}$}
+  {Second control bit of register $X$ or $Y$ in the parity expansion of the angle table on ancilla $h$.}
+  {}
+  {thm:transition}

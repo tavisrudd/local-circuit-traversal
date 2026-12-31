@@ -10,6 +10,17 @@
 \newcommand{\ket}[1]{\lvert#1\rangle}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\C}{\mathbb C}
+% Tables inside formulas. KaTeX has neither \noalign nor \multicolumn, so the
+% first definition of each is the one that the Reader uses. TeX uses the second.
+\newcommand{\headgap}{\relax}
+\newcommand{\headgapwide}{\relax}
+\newcommand{\overtwo}[1]{#1&}
+\newcommand{\overtwobar}[1]{#1&}
+\renewcommand{\headgap}{\noalign{\vskip 3pt}}
+\renewcommand{\headgapwide}{\noalign{\vskip 4pt}}
+\renewcommand{\overtwo}[1]{\multicolumn{2}{c}{#1}}
+\renewcommand{\overtwobar}[1]{\multicolumn{2}{c|}{#1}}
+\input{reader-annotations}
 \title{Sharp Traversal Bounds for Local Quantum Circuits}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -19,7 +30,7 @@
 How little probability can a local circuit leave outside two orthogonal subspaces while transferring a state between them? When each gate has zero matrix elements from source to target, we prove that the sum of the intermediate outside probabilities is at least the final target probability. Two-qubit gates on three qubits attain the optimal peak \(1/(m-1)\) for exact transfer in every length \(m\ge2\). We also determine the sharp order of the peak energy guaranteed by the commuting Hamiltonian construction of Gosset, Mehta and Vidick. For a fixed lower bound on the sum of the two input layers, the order changes from \(m^{-2}\) below one to \(m^{-3/2}\) at one and \(m^{-1}\) above one. The inverse-square regime requires input layers that do not commute. A signed probability tracks the transfer even when the two layers interfere.
 \end{abstract}
 
-\section{Probability transferred by a gate}
+\section{Probability transferred by a gate}\label{sec:intro}
 
 Consider a circuit taking \(\ket{000}\) to \(\ket{111}\) by two-qubit
 gates. A single gate leaves at least one bit untouched. It cannot send
@@ -47,7 +58,7 @@ For \(m\ge2\), some intermediate state has outside probability
 at least \(t_m/(m-1)\). The constant is sharp for every \(m\ge2\),
 even for exact transfer from \(\ket{000}\) to \(\ket{111}\) by
 two-qubit gates on a path of three qubits.
-\end{theorem}
+\end{theorem}\uses{prop:three}\ReaderPlate{1}\ReaderInteractive{staircase}\ReaderCites{GS,GH}
 
 \begin{proof}
 The projection \(U_i^*P_T U_i\) has range orthogonal to \(S\).
@@ -145,8 +156,8 @@ the intermediate direction, always a single basis string.
 For every \(m\ge2\) there is a circuit of \(m\) gates on at most three qubits each
 from \(\ket{0000}\) to \(\ket{1111}\) with outside probability
 \(1/(m-1)\) at every intermediate state.
-\end{proposition}
-\begin{proof}
+\end{proposition}\uses{eq:three-states,prop:three}
+\begin{proof}\ReaderScope{scope:sharp}{Basis-string construction}
 Use~\eqref{eq:three-states} with \(p=1/(m-1)\), endpoints
 \(\ket{0000},\ket{1111}\) and \(z_i\) alternating between
 \(\ket{1100},\ket{0011}\). First rotate the first pair.
@@ -156,7 +167,7 @@ unchanged. On the last three bits rotate in the plane
 source, and in \((\ket{100},\ket{111})\) to transfer the old
 outside amplitude entirely into the target. These planes are
 orthogonal. Exchange the pairs for the reverse step. The final
-gate uses only the transfer rotation.
+gate uses only the transfer rotation.\ReaderScopeEnd
 \end{proof}
 
 \input{defects}

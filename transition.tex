@@ -16,7 +16,7 @@ For \(m\ge2\) the following entries give \(F\) and \(F_{\rm c}\)
 up to positive absolute factors, uniformly in \(m,\beta\).
 \[
 \begin{array}{c|cc}
- &F(m,\beta)&F_{\rm c}(m,\beta)\\ \hline\noalign{\vskip 4pt}
+ &F(m,\beta)&F_{\rm c}(m,\beta)\\ \hline\headgapwide
 0<\beta\le1 &
  \displaystyle\frac{\beta}{m(\sqrt m+(1-\beta)m)}&
  \displaystyle\frac1m\min\{\beta,\sqrt{\beta/m}\}\\[10pt]
@@ -29,7 +29,7 @@ The lower bounds multiplied by \(t_m\) apply to every instance
 with arbitrary initial data. The upper bounds require just two
 initially zero data qubits, one unused by the Hamiltonian, and
 each layer consists of one local term.
-\end{theorem}
+\end{theorem}\uses{eq:signed,eq:interference,thm:soundness,prop:three,eq:scalar}\ReaderPlate{5}\ReaderInteractive{phase}
 
 Thus an endpoint error of at most \(1/2\) as in
 Theorem~\ref{thm:soundness} preserves all orders. For general
@@ -57,7 +57,7 @@ costs at most \(2M\) per gate. Now only the fixed singleton
 bit varies. Since \(q_m\le(m-1)E\), this gives
 \begin{equation}\label{eq:signed}
                            t_m\le 3mE+2mM .
-\end{equation}
+\end{equation}\ReaderPlate{4}
 
 \begin{proof}[Lower bounds in Theorem~\ref{thm:transition}]
 In a slice \(W\) at a fixed output let \(u,v\) be the two amplitude
@@ -143,8 +143,8 @@ on \(000,111\). Make \(n\) forward trips alternating with \(n-1\)
 returns. The transferred probabilities are
 \[
 \begin{array}{c|c|cc|cc}
- & X &\multicolumn{2}{c|}{\text{probability}}&
-                 \multicolumn{2}{c}{\text{bit }d}\\
+ & X &\overtwobar{\text{probability}}&
+                 \overtwo{\text{bit }d}\\
  & & U&V & U&V\\ \hline
  \text{forward}&000\to111& Q/r&Q&0&1\\
  \text{return}&111\to000& rQ&Q&1&0
@@ -164,13 +164,13 @@ sign, separately for \(U,V\). The old and new \(d\) labels agree
 in each branch. Only after the first and second controlled flips
 can \(X\) be intermediate.
 
-For control bits \(i,j\) expand the angle table on \(h\) in
+\ReaderScope{scope:controls}{Angle-table control bits}For control bits \(i,j\) expand the angle table on \(h\) in
 \(1\), \((-1)^i\), \((-1)^j\) and \((-1)^{i+j}\).
 For each term conjugate a constant plane rotation
 by the controlled flips of \(h\) for the indicated parity.
 A flip negates the angle under conjugation. This costs at most
 \(1+3+3+5=12\) two-qubit or smaller gates per table and never
-changes the controls. At the end \(X=111\). Unmark \(d\) and
+changes the controls.\ReaderScopeEnd{} At the end \(X=111\). Unmark \(d\) and
 invert the preparation of \(Y\). The total count is at most
 \[
                   2(n+1)+2+27(2n-1)+(2n-2)\le64n .
@@ -217,7 +217,7 @@ This proves the remaining entry.
 
 \subsection{When the scalar choice is optimal}
 
-\begin{proposition}\label{prop:short}
+\begin{proposition}\label{prop:short}\uses{eq:scalar}
 For exact product endpoints as in the definition of \(F\),
 \[
  F_{\rm c}\ge\frac{\beta}{2(m-1)(1+\sqrt{\beta(m-2)/2})^2},
@@ -229,7 +229,7 @@ In particular~\eqref{eq:scalar} gives the leading constant for
 \[
                           F=F_{\rm c}=\frac{\beta}{2(m-1)} .
 \]
-\end{proposition}
+\end{proposition}\uses{eq:extra,thm:soundness,thm:traversal}
 \begin{proof}
 For commuting data form \(K'\) using the normalized layers \(A',B'\)
 of the lower bound. Then \(K\ge\beta K'\), and both the \(U\)

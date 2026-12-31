@@ -83,7 +83,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Sharp Traversal Bounds for Local Quantum Circuits*, December 2026.
+Tavis Rudd, *Sharp Traversal Bounds for Local Quantum Circuits*, December 2026, DOI [10.5281/zenodo.25222050](https://doi.org/10.5281/zenodo.25222050).
 
 ## License
 

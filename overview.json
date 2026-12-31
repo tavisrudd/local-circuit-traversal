@@ -1,0 +1,71 @@
+{
+ "context": "Bring three qubits from 000 to 111 with gates that each act on two of them. No single gate can do it, because it leaves one bit alone, so on the way some probability must sit on the other six strings. How little is enough? [Gharibian and Sikora](source:GS), who study paths between ground states, proved that the largest [outside probability](term:outside-probability) along the way is at least of order \\(1/m^2\\) for \\(m\\) gates. This paper proves that the smallest possible peak is \\(1/(m-1)\\). It also finds, up to constant factors, the peak energy that the [commuting construction](term:commuting-construction) of [Gosset, Mehta and Vidick](source:GMV) guarantees for such a transfer.",
+ "figure": {
+  "title": "How little can be outside?",
+  "text": "The bars show the probability on 000, on 111 and on the other six strings after each gate, in the [three-qubit circuits of the paper](result:prop:three). Change the number of gates \\(m\\) and the final probability \\(\\tau\\) of 111. Then prescribe the final state. With four or more gates the peak must then rise once \\(\\tau\\) passes a threshold, except at \\(\\tau=1\\), where the final state is 111 itself."
+ },
+ "results": [
+  [
+   "thm:traversal",
+   "If no gate leads directly from source to target, the outside probabilities add up to at least the final target probability."
+  ],
+  [
+   "thm:transition",
+   "Up to constant factors, the guaranteed peak energy in terms of the gate count and \\(\\beta\\), a lower bound on the sum of both layers."
+  ]
+ ],
+ "guides": [
+  {
+   "pdf": "visual_proof/guide.pdf",
+   "text": "Visual companion"
+  }
+ ],
+ "matters": [
+  "Can one ground state be taken to another by local gates while the energy stays low? Gharibian and Sikora, and Gosset, Mehta and Vidick, prove that this question is hard with an energy barrier that no short circuit can avoid. The traversal bound supplies the barrier, and a sharp bound shows how much of it is real and how much was lost in the estimate.",
+  "The bound also applies to quantum codes. If each gate acts on fewer sites than the code distance, a circuit that takes one code state to an orthogonal one must leave the code on the way, and [the total cost grows with the distance](result:cor:distance)."
+ ],
+ "terms": {
+  "outside-probability": {
+   "title": "Outside probability",
+   "text": "Let \\(P_S\\) and \\(P_T\\) be the projections onto two orthogonal subspaces, the source \\(S\\) and the target \\(T\\), and let \\(\\psi_i\\) be the state after gate \\(i\\). The outside probability is \\(r_i=\\norm{R\\psi_i}^2\\) with \\(R=I-P_S-P_T\\). It is the chance that a test at that moment finds the state in neither subspace. No test is made during the circuit.",
+   "pictures": [],
+   "more": {
+    "text": "Theorem 1.1 in the paper",
+    "url": "https://tavisrudd.github.io/local-circuit-traversal/main.pdf#page=1"
+   }
+  },
+  "commuting-construction": {
+   "title": "The commuting construction",
+   "text": "Two energy operators \\(A\\) and \\(B\\), called layers, act on the data, have eigenvalues between 0 and 1, and satisfy \\(A+B\\ge\\beta I\\). They need not commute with each other. Two extra registers of three qubits are added so that the extended terms do commute. A circuit must then take the first register from 000 to 111, and \\(\\beta\\) controls how much energy this costs.",
+   "pictures": [],
+   "more": {
+    "text": "Section 4.2 in the paper",
+    "url": "https://tavisrudd.github.io/local-circuit-traversal/main.pdf#page=6"
+   }
+  }
+ },
+ "sources": {
+  "GS": {
+   "url": "https://arxiv.org/abs/1409.3182v3",
+   "title": "Ground state connectivity of local Hamiltonians",
+   "citation": "S. Gharibian and J. Sikora, arXiv:1409.3182v3; ACM Transactions on Computation Theory 10 (2018), no. 2",
+   "text": "Lemma 4.2 bounds the largest outside probability from below by order \\(1/m^2\\). Theorem 8.1 takes 000 to 111 with peak at most \\(\\Delta<1/2\\) in \\(O(\\Delta^{-2})\\) gates."
+  },
+  "GMV": {
+   "url": "https://arxiv.org/abs/1610.03582v2",
+   "title": "QCMA hardness of ground space connectivity for commuting Hamiltonians",
+   "citation": "D. Gosset, J. C. Mehta and T. Vidick, arXiv:1610.03582v2; Quantum 1 (2017), 16",
+   "text": "Theorem 10 adds six qubits to turn two layers of local terms into a Hamiltonian whose terms commute. Its lower bound on the peak energy is of order \\(\\beta^2/m^6\\)."
+  }
+ },
+ "related": [
+  {
+   "paper": "transversal-survival",
+   "relation": "There the gates act on fixed blocks of a quantum code, and at some moment the state survives a test only with exponentially small probability."
+  },
+  {
+   "paper": "transversal-leakage-cost",
+   "relation": "There one fixed Hamiltonian carries out a logical gate, and the average probability outside the code is weighed against the peak."
+  }
+ ]
+}
